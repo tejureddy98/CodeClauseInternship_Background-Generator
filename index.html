@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Background Generator</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Advanced Background Generator</h1>
+            
+            <p class="subtitle">Create stunning gradients with our powerful tool</p>
+        </header>
+        
+        <div class="main-content">
+            <div class="preview-section">
+                <div class="preview-container">
+                    <div class="preview" id="gradient-preview"></div>
+                </div>
+                
+                <div class="code-output">
+                    <h3><i class="fas fa-code"></i> CSS Code</h3>
+                    <div class="code-container">
+                        <pre id="css-code">background: linear-gradient(90deg, #6a11cb, #2575fc);</pre>
+                        <button id="copy-btn"><i class="far fa-copy"></i> Copy</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="controls-section">
+                <div class="gradient-controls">
+                    <div class="gradient-type">
+                        <h3><i class="fas fa-paint-roller"></i> Gradient Type</h3>
+                        <div class="type-buttons">
+                            <button class="type-btn active" data-type="linear">Linear</button>
+                            <button class="type-btn" data-type="radial">Radial</button>
+                            <button class="type-btn" data-type="conic">Conic</button>
+                        </div>
+                    </div>
+                    
+                    <div class="gradient-options">
+                        <div class="option linear-option">
+                            <label for="gradient-angle">Angle: <span id="angle-value">90</span>°</label>
+                            <input type="range" id="gradient-angle" min="0" max="360" value="90">
+                        </div>
+                        
+                        <div class="option radial-option hidden">
+                            <label for="radial-shape">Shape:</label>
+                            <select id="radial-shape">
+                                <option value="ellipse">Ellipse</option>
+                                <option value="circle">Circle</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="color-stops">
+                        <h3><i class="fas fa-sliders-h"></i> Color Stops</h3>
+                        <div class="stops-container" id="stops-container">
+                            <div class="color-stop" data-id="0">
+                                <input type="color" class="color-picker" value="#6a11cb">
+                                <input type="range" class="position-slider" min="0" max="100" value="0">
+                                <span class="position-value">0%</span>
+                                <button class="remove-btn"><i class="fas fa-times"></i></button>
+                            </div>
+                            <div class="color-stop" data-id="1">
+                                <input type="color" class="color-picker" value="#2575fc">
+                                <input type="range" class="position-slider" min="0" max="100" value="100">
+                                <span class="position-value">100%</span>
+                                <button class="remove-btn"><i class="fas fa-times"></i></button>
+                            </div>
+                        </div>
+                        <button id="add-stop-btn"><i class="fas fa-plus"></i> Add Color Stop</button>
+                    </div>
+                </div>
+                
+                <div class="presets-section">
+                    <h3><i class="fas fa-star"></i> Preset Gradients</h3>
+                    <div class="presets-grid">
+                        <div class="preset" data-colors="#ff9a9e,#fad0c4,#fad0c4" data-angle="120">
+                            <div class="preset-preview" style="background: linear-gradient(120deg, #ff9a9e, #fad0c4, #fad0c4);"></div>
+                            <span>Sunset</span>
+                        </div>
+                        <div class="preset" data-colors="#a1c4fd,#c2e9fb" data-angle="120">
+                            <div class="preset-preview" style="background: linear-gradient(120deg, #a1c4fd, #c2e9fb);"></div>
+                            <span>Sky</span>
+                        </div>
+                        <div class="preset" data-colors="#d4fc79,#96e6a1" data-angle="135">
+                            <div class="preset-preview" style="background: linear-gradient(135deg, #d4fc79, #96e6a1);"></div>
+                            <span>Meadow</span>
+                        </div>
+                        <div class="preset" data-colors="#43e97b,#38f9d7" data-angle="90">
+                            <div class="preset-preview" style="background: linear-gradient(90deg, #43e97b, #38f9d7);"></div>
+                            <span>Emerald</span>
+                        </div>
+                        <div class="preset" data-colors="#ff0844,#ffb199" data-angle="90">
+                            <div class="preset-preview" style="background: linear-gradient(90deg, #ff0844, #ffb199);"></div>
+                            <span>Coral</span>
+                        </div>
+                        <div class="preset" data-colors="#5ee7df,#b490ca" data-angle="135">
+                            <div class="preset-preview" style="background: linear-gradient(135deg, #5ee7df, #b490ca);"></div>
+                            <span>Lavender</span>
+                        </div>
+                        <div class="preset" data-colors="#ffecd2,#fcb69f" data-angle="62">
+                            <div class="preset-preview" style="background: linear-gradient(62deg, #ffecd2, #fcb69f);"></div>
+                            <span>Peach</span>
+                        </div>
+                        <div class="preset" data-colors="#cd9cf2,#f6f3ff" data-angle="135">
+                            <div class="preset-preview" style="background: linear-gradient(135deg, #cd9cf2, #f6f3ff);"></div>
+                            <span>Lilac</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="notification" id="notification">CSS copied to clipboard!</div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
